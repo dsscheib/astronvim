@@ -1,4 +1,4 @@
-# JavaScript, TypeScript, Deno, HTML/CSS, and Tailwind
+# JavaScript, TypeScript, Vue, Deno, HTML/CSS, and Tailwind
 
 Plugins: Nvim-vtsls, Deno-nvim, Tsc.nvim, Package-info, Neotest-jest,
 Nvim-lsp-file-operations, Nvim-ts-autotag, Nvim-highlight-colors, and shared tools.
@@ -36,6 +36,17 @@ not prove runtime behavior. Neotest's configured JS/TS adapter is Jest; Vitest
 requires an additional adapter. No universal JS launch profile is defined in
 your custom files, even though the JS debug adapter is requested.
 
+## Vue
+
+`astrocommunity.pack.vue` enables `vue_ls` (via Mason's `vue-language-server`),
+extends `vtsls` with the `"vue"` filetype and `@vue/typescript-plugin` for hybrid
+TypeScript support in `.vue` single-file components, and ensures the `vue`
+Treesitter parser. Because `mason-lspconfig` v2+ renamed `volar` to `vue_ls`,
+your [web.lua override](../lua/plugins/web.lua) normalizes `volar` to `vue_ls`
+and drops the stale `volar` server config so `vue_ls` uses its built-in
+`tsserver/request` forwarding to `vtsls`. Tailwind, Emmet, and Nvim-ts-autotag
+also include `vue` support.
+
 ## package.json (Package-info)
 
 Package-info loads when `package.json` is read and shows dependency information.
@@ -69,7 +80,7 @@ in the Tailwind pack, but that separate plugin is not in your lockfile.
 
 Your [web.lua override](../lua/plugins/web.lua) runs **Prettier through Conform**
 for `html`, `css`, `scss`, `less`, `javascript`, `javascriptreact` (JSX),
-`typescript`, and `typescriptreact` (TSX). Use `Space lf` / `:Format`, or save with
+`typescript`, `typescriptreact` (TSX), and `vue`. Use `Space lf` / `:Format`, or save with
 format-on-save enabled. The HTML/CSS language servers' own formatting remains
 disabled, so the external formatter handles these filetypes.
 
@@ -88,8 +99,8 @@ Neovim starts outside the project or a nested formatting config changes the
 working directory. An ignored file is left unchanged. Use `:ConformInfo` to
 check the selected executable and formatter status.
 
-These explicit mappings cover HTML/CSS/SCSS/Less and JavaScript/JSX/TypeScript/TSX.
-PostCSS, JSON, Markdown, and other filetypes do not gain a Prettier mapping from
+These explicit mappings cover HTML/CSS/SCSS/Less, JavaScript/JSX/TypeScript/TSX,
+and Vue. PostCSS, JSON, Markdown, and other filetypes do not gain a Prettier mapping from
 this override. JS/TS buffers in Deno projects also use this Prettier route;
 choose a project override if the project requires a different formatting tool. Django templates retain Djlint, Go templates retain Djlint's
 Golang profile, and `.templ` files retain `templ fmt`; see
@@ -99,7 +110,7 @@ Golang profile, and `.templ` files retain `templ fmt`; see
 
 From the configuration repository root, run `bash scripts/check_web.sh` after
 plugins and Prettier are installed. It uses temporary fixtures to verify all
-eight filetypes, local executable priority, PATH/Mason fallback, project config,
+nine filetypes, local executable priority, PATH/Mason fallback, project config,
 ignore files above nested configs, and template formatter isolation. No project
 dependencies are downloaded. Override `NVIM_TEST_PLUGIN_ROOT` or
 `NVIM_TEST_PRETTIER` if your installations live elsewhere.
@@ -112,11 +123,12 @@ dependencies are downloaded. Override `NVIM_TEST_PLUGIN_ROOT` or
 | Tailwind classes absent | Tailwind project config/dependencies, recognized filetype, server attachment |
 | Jest tests absent | Jest dependency/configuration, file pattern, adapter output |
 | Type checking absent | Project TypeScript installation, tsconfig, `:TSC` output |
-| Formatting does nothing | `:ConformInfo`, Node/Prettier availability, filetype, and `.prettierignore`; check that the filetype is one of the eight web mappings |
+| Formatting does nothing | `:ConformInfo`, Node/Prettier availability, filetype, and `.prettierignore`; check that the filetype is one of the nine web mappings |
 | Imports unchanged after move | LSP attachment and whether the rename used an integrated file operation |
 
 Sources: [enabled imports](../lua/community.lua), installed
 [TypeScript pack](https://github.com/AstroNvim/astrocommunity/tree/main/lua/astrocommunity/pack/typescript),
 [all-in-one pack](https://github.com/AstroNvim/astrocommunity/tree/main/lua/astrocommunity/pack/typescript-all-in-one),
+[Vue pack](https://github.com/AstroNvim/astrocommunity/tree/main/lua/astrocommunity/pack/vue),
 [Tailwind pack](https://github.com/AstroNvim/astrocommunity/tree/main/lua/astrocommunity/pack/tailwindcss),
 and [Package-info](https://github.com/vuki656/package-info.nvim).

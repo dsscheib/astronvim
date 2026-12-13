@@ -46,6 +46,11 @@ local ok, failure = xpcall(function()
     { "sample.jsx", "javascriptreact", "const view=<div>Hello world example</div>;" },
     { "sample.ts", "typescript", "const result:{value:number}={value:1};" },
     { "sample.tsx", "typescriptreact", "const view:JSX.Element=<div>Hello world example</div>;" },
+    {
+      "sample.vue",
+      "vue",
+      '<template><div><span>Hello world example</span></div></template><script setup lang="ts">const count:number=1;</script><style scoped>.a{color:red;}</style>',
+    },
   } do
     local result = format(unpack(fixture))
     assert(result ~= fixture[3], "Did not format " .. fixture[2])
@@ -65,4 +70,4 @@ end, debug.traceback)
 vim.cmd.cd(vim.fn.fnameescape(cwd))
 vim.fn.delete(directory, "rf")
 assert(ok, failure)
-print "PASS: HTML/CSS/SCSS/Less/JS/JSX/TS/TSX formatting, local priority, Mason fallback, project configs, ignore file, template isolation"
+print "PASS: HTML/CSS/SCSS/Less/JS/JSX/TS/TSX/Vue formatting, local priority, Mason fallback, project configs, ignore file, template isolation"

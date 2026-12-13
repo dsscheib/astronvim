@@ -122,6 +122,24 @@ local ok, message = xpcall(function()
     )
     check(opts.mappings.n["[t"] == previous_tab and opts.mappings.n["]t"] == next_tab, "Tab navigation was overwritten")
   end
+
+  local web_specs = {}
+  for _, spec in ipairs(dofile(root .. "/lua/plugins/web.lua")) do
+    web_specs[spec[1]] = spec
+  end
+  check(
+    vim.deep_equal(web_specs["stevearc/conform.nvim"].opts.formatters_by_ft.vue, { "prettier" }),
+    "Vue Prettier formatter missing"
+  )
+  local lsp_opts = { config = { volar = { cmd = { "vue-language-server" } }, vtsls = { filetypes = { "vue" } } } }
+  web_specs["AstroNvim/astrolsp"].opts(nil, lsp_opts)
+  check(lsp_opts.config.volar == nil and lsp_opts.config.vtsls ~= nil, "Stale volar config was not cleared")
+  local mason_opts = { ensure_installed = { "vtsls", "volar", "vue_ls" } }
+  web_specs["mason-org/mason-lspconfig.nvim"].opts(nil, mason_opts)
+  check(
+    vim.deep_equal(mason_opts.ensure_installed, { "vtsls", "vue_ls" }),
+    "mason-lspconfig did not normalize volar to vue_ls"
+  )
 end, debug.traceback)
 vim.fn.delete(directory, "rf")
 if not ok then error(message) end

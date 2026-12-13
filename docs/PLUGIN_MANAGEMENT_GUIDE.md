@@ -16,7 +16,7 @@ AstroCore manages options, mappings, events, and common editor behavior;
 AstroLSP manages language setup; AstroUI and Astrotheme manage appearance.
 AstroCommunity is a collection of imported specifications, not a second plugin
 manager. Imports can enable other packs transitively: Tailwind imports HTML/CSS,
-Rust imports TOML, and TypeScript-all-in-one imports TypeScript and Deno.
+Rust imports TOML, TypeScript-all-in-one imports TypeScript and Deno, and Vue imports TypeScript.
 
 ## Plugins (Lazy)
 
@@ -58,7 +58,7 @@ Rustaceanvim, Deno-nvim, and Nvim-dap-python.
 Language runtimes, system compilers, database clients, project dependencies,
 debug servers, and account authentication are not all supplied by Mason.
 For example, assembly needs GCC/NASM/GDB separately and NASM formatting uses a
-separately installed `nasmfmt`. HTML/CSS/SCSS/Less/JS/JSX/TS/TSX use project-local Prettier
+separately installed `nasmfmt`. HTML/CSS/SCSS/Less/JS/JSX/TS/TSX/Vue use project-local Prettier
 when available, with a Mason-installed Prettier fallback. Check from inside Neovim:
 
 ```vim
@@ -108,7 +108,7 @@ that requires network access and writes to the tool installation.
 | `bash scripts/check.sh` | Offline syntax/regression checks, bootstrap failure tests, shell syntax, diff whitespace |
 | `bash scripts/check_assembly.sh` | Assembly syntax/task checks and optional available-toolchain object compilation |
 | `nvim --headless --clean -l tests/assembly_format_spec.lua` | Dialect selection and available real NASM formatter checks |
-| `bash scripts/check_web.sh` | Real installed Conform/Prettier integration for HTML, stylesheets, JS/JSX/TS/TSX, config/ignores, fallback, and template isolation |
+| `bash scripts/check_web.sh` | Real installed Conform/Prettier integration for HTML, stylesheets, JS/JSX/TS/TSX/Vue, config/ignores, fallback, and template isolation |
 | `bash scripts/check_rust.sh` | Real temporary Cargo/LSP/Neotest/CodeLLDB integration; executes fixture code |
 
 Both `check.sh` and `check_assembly.sh` include the assembly formatter-selection
