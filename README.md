@@ -1,6 +1,6 @@
 # AstroNvim Configuration
 
-Personal [AstroNvim v6](https://github.com/AstroNvim/AstroNvim) configuration for
+Personal [AstroNvim v7](https://github.com/AstroNvim/AstroNvim) configuration for
 Neovim, with language support for C/C++, Go, Python/Django, templ, web development,
 and x86-64/ARM assembly.
 
@@ -38,7 +38,7 @@ The backup location is printed before any files move.
     fi
   done
   mkdir -p -- "$config"
-  git clone https://github.com/dsscheib/astronvim_v6.git "$config/nvim"
+  git clone https://github.com/dsscheib/astronvim.git "$config/nvim"
 )
 ```
 

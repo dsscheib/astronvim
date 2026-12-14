@@ -7,7 +7,7 @@ and [the plugin index](PLUGIN_INDEX.md) for all lockfile entries.
 ## Where the configuration comes from
 
 Startup [init.lua](../init.lua) bootstraps Lazy, then
-[lazy_setup.lua](../lua/lazy_setup.lua) imports AstroNvim v6, your
+[lazy_setup.lua](../lua/lazy_setup.lua) imports AstroNvim v7, your
 [community.lua](../lua/community.lua), and finally [plugins/](../lua/plugins/).
 Custom plugin overrides therefore follow community defaults. `polish.lua` is
 currently a comment-only hook for final setup.
@@ -30,7 +30,7 @@ Rust imports TOML, and Vue imports TypeScript.
 | `:checkhealth lazy` | Inspect plugin-manager health |
 
 Plugin updates can modify `lazy-lock.json`. Review the diff and upstream changes
-before committing. AstroNvim v6 has its own pinning/version behavior, and this
+before committing. AstroNvim v7 has its own pinning/version behavior, and this
 configuration leaves `pin_plugins = nil` to use its default. A lockfile entry
 records a revision; it does not prove the plugin is loaded in the current buffer.
 

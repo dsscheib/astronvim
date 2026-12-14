@@ -1,6 +1,6 @@
 # Neovim reference guides
 
-These guides describe this repository's AstroNvim v6 configuration and the
+These guides describe this repository's AstroNvim v7 configuration and the
 locally installed AstroNvim/AstroCommunity plugin specifications inspected when
 the guides were written. They cover custom overrides, inherited mappings, and
 the plugins recorded in `lazy-lock.json`. Plugin updates can change defaults.

@@ -15,7 +15,7 @@ README examples.
 | [astrocommunity](https://github.com/AstroNvim/astrocommunity/tree/b2d0afe447eb61f3d648d2c55873f93e1e0b6f4a) | Imported language packs and feature specifications. | [Guide](PLUGIN_MANAGEMENT_GUIDE.md) |
 | [astrocore](https://github.com/AstroNvim/astrocore/tree/cfd0e9ce9362b6ef71faae0efaa17f4a8f67e036) | Options, mappings, events, root/session helpers, and editor features. | [Guide](PLUGIN_MANAGEMENT_GUIDE.md) |
 | [astrolsp](https://github.com/AstroNvim/astrolsp/tree/ebc1676127b3bfbd46e3e26589b104853cac3730) | Language-server configuration, attachment, capabilities, and language mappings. | [Guide](PLUGIN_MANAGEMENT_GUIDE.md) |
-| [AstroNvim](https://github.com/AstroNvim/AstroNvim/tree/c399f7f46daa010db1b70f6f7062a6a85216e1de) | Distribution and default plugin specifications; config tracks v6. | [Guide](PLUGIN_MANAGEMENT_GUIDE.md) |
+| [AstroNvim](https://github.com/AstroNvim/AstroNvim/tree/c399f7f46daa010db1b70f6f7062a6a85216e1de) | Distribution and default plugin specifications; config tracks v7. | [Guide](PLUGIN_MANAGEMENT_GUIDE.md) |
 | [astrotheme](https://github.com/AstroNvim/astrotheme/tree/744e520fcb300980a4e5ea32c508128c790ecc73) | AstroNvim theme and highlight definitions. | [Guide](EDITOR_GUIDE.md) |
 | [astroui](https://github.com/AstroNvim/astroui/tree/9a797715484a6e68fc32bdd4c81cb1246f72139f) | UI icons, highlight configuration, and appearance integration. | [Guide](EDITOR_GUIDE.md) |
 | [better-escape.nvim](https://github.com/max397574/better-escape.nvim/tree/199dcc2643dec5d8dbdab4ec672cf405224dcb3b) | Insert-mode jk/jj escape sequences with 300 ms timeout. | [Guide](EDITING_COMPLETION_GUIDE.md) |
