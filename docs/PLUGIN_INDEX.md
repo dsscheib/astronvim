@@ -1,6 +1,6 @@
 # Complete plugin index
 
-All **70 plugins** recorded in the local `lazy-lock.json` are listed below.
+All **69 plugins** recorded in the local `lazy-lock.json` are listed below.
 Each entry links to its workflow guide. Plugin names link to the recorded
 source revision where a local Git remote is available. Locking a plugin does
 not mean it is loaded in every buffer; inspect `:Lazy` for runtime state.
@@ -26,7 +26,6 @@ README examples.
 | [conform.nvim](https://github.com/stevearc/conform.nvim/tree/016802de402556da54c36bd7359b441266b01cdd) | Configured formatting routes, format-on-save, :Format, and :ConformInfo. | [Guide](LSP_FORMATTING_GUIDE.md) |
 | [copilot.lua](https://github.com/zbirenbaum/copilot.lua/tree/84c129a0fe6841743ad7180fb714d4018e132f1e) | Authenticated Copilot inline suggestions; automatic triggering enabled. | [Guide](EDITING_COMPLETION_GUIDE.md) |
 | [crates.nvim](https://github.com/Saecki/crates.nvim/tree/7039bc1d130e424232a7aa64ceddb170a154ff5b) | Cargo.toml dependency completion, hover, and code actions. | [Guide](RUST_GUIDE.md) |
-| [deno-nvim](https://github.com/sigmasd/deno-nvim/tree/5c1ef9762f916033bd3b9b37878384cae24ddb4e) | Deno/denols language-server lifecycle and :Deno commands. | [Guide](WEB_GUIDE.md) |
 | [FixCursorHold.nvim](https://github.com/antoinemadec/FixCursorHold.nvim/tree/1900f89dc17c603eec29960f57c00bd9ae696495) | CursorHold event helper pulled in by Neotest; no daily command. | [Guide](PLUGIN_MANAGEMENT_GUIDE.md) |
 | [friendly-snippets](https://github.com/rafamadriz/friendly-snippets/tree/6cd7280adead7f586db6fccbd15d2cac7e2188b9) | Snippet definition collection consumed by LuaSnip. | [Guide](EDITING_COMPLETION_GUIDE.md) |
 | [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim/tree/a462f416e2ce4744531c6256252dee99a7d34a83) | Git gutter signs, hunk navigation/preview, staging/resetting, diff, and blame. | [Guide](GIT_GUIDE.md) |

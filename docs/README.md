@@ -25,7 +25,7 @@ Filetype-specific mappings appear only when their plugin or LSP attaches.
 | Rust/Cargo and crate dependencies | [Rust](RUST_GUIDE.md) |
 | Python environments, tests, Django templates | [Python and Django](PYTHON_DJANGO_GUIDE.md) |
 | C/C++, clangd, compilation databases | [C/C++](CPP_GUIDE.md) |
-| JavaScript, TypeScript, Vue, Deno, HTML/CSS, Tailwind | [Web development](WEB_GUIDE.md) |
+| JavaScript, TypeScript, Vue, HTML/CSS, Tailwind | [Web development](WEB_GUIDE.md) |
 | SQL connections, queries, completion | [Databases](DATABASE_GUIDE.md) |
 | Lua, Bash, Markdown, TOML, JSON, YAML, XML | [Other languages and data files](LANGUAGES_DATA_GUIDE.md) |
 | Assembly builds, dialects, formatting, debugging | [Assembly](ASSEMBLY_GUIDE.md) |

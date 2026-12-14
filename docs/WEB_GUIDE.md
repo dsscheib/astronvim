@@ -1,19 +1,17 @@
-# JavaScript, TypeScript, Vue, Deno, HTML/CSS, and Tailwind
+# JavaScript, TypeScript, Vue, HTML/CSS, and Tailwind
 
-Plugins: Nvim-vtsls, Deno-nvim, Tsc.nvim, Package-info, Neotest-jest,
+Plugins: Nvim-vtsls, Tsc.nvim, Package-info, Neotest-jest,
 Nvim-lsp-file-operations, Nvim-ts-autotag, Nvim-highlight-colors, and shared tools.
 
-## Choose the correct project context
+## Project setup
 
-The TypeScript-all-in-one pack imports TypeScript and Deno support. Vtsls is
-the TypeScript server; Deno-nvim manages denols. The pack checks for `deno.json`
-or `deno.jsonc` and stops vtsls when a Deno server is attached to the same buffer.
-If behavior is unexpected, inspect actual clients and their roots with
-`:LspInfo`, especially in monorepos with nested Deno/Node projects.
+The TypeScript pack configures `vtsls` as the JavaScript/TypeScript language
+server. If behavior is unexpected, inspect actual clients and their roots with
+`:LspInfo`.
 
-Install the project's runtime, package-manager dependencies, TypeScript/Jest
-where needed, and Deno where applicable. Mason requests vtsls, Deno, and the JS
-debug adapter; it does not install application dependencies from `package.json`.
+Install the project's runtime, package-manager dependencies, and TypeScript/Jest
+where needed. Mason requests `vtsls` and the JS debug adapter; it does not
+install application dependencies from `package.json`.
 
 ## TypeScript and JavaScript tools
 
@@ -22,7 +20,6 @@ debug adapter; it does not install application dependencies from `package.json`.
 | Definition / hover / rename / code actions | `gd` / `K` / `Space lr` / `Space la` |
 | Go to source definition | `gs` when attached to vtsls |
 | Run TypeScript checking | `:TSC` |
-| Open Deno command completion | `:Deno` followed by completion |
 | Nearest/file/project Jest test | `Space Tt` / `Space Tf` / `Space Tp` |
 | Debug nearest test | `Space Td` with a working JS DAP setup |
 
@@ -101,8 +98,7 @@ check the selected executable and formatter status.
 
 These explicit mappings cover HTML/CSS/SCSS/Less, JavaScript/JSX/TypeScript/TSX,
 and Vue. PostCSS, JSON, Markdown, and other filetypes do not gain a Prettier mapping from
-this override. JS/TS buffers in Deno projects also use this Prettier route;
-choose a project override if the project requires a different formatting tool. Django templates retain Djlint, Go templates retain Djlint's
+this override. Django templates retain Djlint, Go templates retain Djlint's
 Golang profile, and `.templ` files retain `templ fmt`; see
 [Python/Django](PYTHON_DJANGO_GUIDE.md) and [Go/templ](GO_TEMPL_GUIDE.md).
 
@@ -119,7 +115,7 @@ dependencies are downloaded. Override `NVIM_TEST_PLUGIN_ROOT` or
 
 | Symptom | Check |
 | --- | --- |
-| Wrong TypeScript server | `deno.json(c)`, current root, attached vtsls/denols clients |
+| TypeScript server not attaching | `:LspInfo`, root markers, and `tsconfig.json`/`jsconfig.json` |
 | Tailwind classes absent | Tailwind project config/dependencies, recognized filetype, server attachment |
 | Jest tests absent | Jest dependency/configuration, file pattern, adapter output |
 | Type checking absent | Project TypeScript installation, tsconfig, `:TSC` output |
@@ -128,7 +124,6 @@ dependencies are downloaded. Override `NVIM_TEST_PLUGIN_ROOT` or
 
 Sources: [enabled imports](../lua/community.lua), installed
 [TypeScript pack](https://github.com/AstroNvim/astrocommunity/tree/main/lua/astrocommunity/pack/typescript),
-[all-in-one pack](https://github.com/AstroNvim/astrocommunity/tree/main/lua/astrocommunity/pack/typescript-all-in-one),
 [Vue pack](https://github.com/AstroNvim/astrocommunity/tree/main/lua/astrocommunity/pack/vue),
 [Tailwind pack](https://github.com/AstroNvim/astrocommunity/tree/main/lua/astrocommunity/pack/tailwindcss),
 and [Package-info](https://github.com/vuki656/package-info.nvim).

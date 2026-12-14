@@ -16,7 +16,7 @@ return {
   -- { import = "astrocommunity.pack.cpp" },
   { import = "astrocommunity.pack.bash" },
   { import = "astrocommunity.pack.full-dadbod" },
-  { import = "astrocommunity.pack.typescript-all-in-one" },
+  { import = "astrocommunity.pack.typescript" },
   { import = "astrocommunity.pack.vue" },
   -- { import = "astrocommunity.pack.html-css" },
   { import = "astrocommunity.pack.tailwindcss" },

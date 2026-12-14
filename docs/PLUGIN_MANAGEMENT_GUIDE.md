@@ -16,7 +16,7 @@ AstroCore manages options, mappings, events, and common editor behavior;
 AstroLSP manages language setup; AstroUI and Astrotheme manage appearance.
 AstroCommunity is a collection of imported specifications, not a second plugin
 manager. Imports can enable other packs transitively: Tailwind imports HTML/CSS,
-Rust imports TOML, TypeScript-all-in-one imports TypeScript and Deno, and Vue imports TypeScript.
+Rust imports TOML, and Vue imports TypeScript.
 
 ## Plugins (Lazy)
 
@@ -53,7 +53,7 @@ Mason-lspconfig connects server identifiers to Mason packages. Mason-nvim-dap
 sets up supported debug adapters; Mason-null-ls connects external None-ls tools;
 Mason-tool-installer combines explicit requested executables. Installation and
 configuration are distinct: some servers/adapters have custom setup, such as
-Rustaceanvim, Deno-nvim, and Nvim-dap-python.
+Rustaceanvim and Nvim-dap-python.
 
 Language runtimes, system compilers, database clients, project dependencies,
 debug servers, and account authentication are not all supplied by Mason.
